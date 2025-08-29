@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: g-oss-platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/genioCE/g-oss-platform
+    path: k8s/argo  # self reference
+    targetRevision: main
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+---
+# Example child app (Core) — requires you to publish charts to GHCR first
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: g-oss-core
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: g-oss-core
+    repoURL: oci://ghcr.io/genioCE/charts
+    targetRevision: 0.1.0
+    helm:
+      values: |
+        namespace: "goss-system"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: goss-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

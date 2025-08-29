@@ -1,0 +1,31 @@
+modules:
+  g-oss-core:
+    repo: https://github.com/genioCE/g-oss-core.git
+    ref: main   # use a tag like v0.1.0 for client pins
+  g-oss-cdc:
+    repo: https://github.com/genioCE/g-oss-cdc.git
+    ref: main
+  g-oss-batch:
+    repo: https://github.com/genioCE/g-oss-batch.git
+    ref: main
+  g-oss-governance:
+    repo: https://github.com/genioCE/g-oss-governance.git
+    ref: main
+  g-oss-observability:
+    repo: https://github.com/genioCE/g-oss-observability.git
+    ref: main
+  g-oss-search:
+    repo: https://github.com/genioCE/g-oss-search.git
+    ref: main
+  g-oss-bi:
+    repo: https://github.com/genioCE/g-oss-bi.git
+    ref: main
+  g-oss-security:
+    repo: https://github.com/genioCE/g-oss-security.git
+    ref: main
+  g-oss-mft:
+    repo: https://github.com/genioCE/g-oss-mft.git
+    ref: main
+  g-oss-stream:
+    repo: https://github.com/genioCE/g-oss-stream.git
+    ref: main
